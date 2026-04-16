@@ -8,6 +8,12 @@
         <a href="{{ route('perfil.edit') }}" class="btn btn-info">
             <i class="fa-solid fa-user"></i> Mi Perfil
         </a>
+        <a href="{{ route('entrega.index') }}" class="btn btn-warning">
+            <i class="fa-solid fa-truck"></i> Mis Entregas
+        </a>
+        <a href="{{ route('sugerencia.index') }}" class="btn btn-secondary">
+            <i class="fa-solid fa-lightbulb"></i> Sugerencias
+        </a>
         <form action="{{ route('cerrar') }}" method="POST" class="d-inline">
             @csrf
             <button type="submit" class="btn btn-danger">

@@ -1,16 +1,12 @@
 @extends('layouts.app')
-
 @section('content')
-
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1>Gestión de Usuarios</h1>
     <a href="{{ route('admin.users.create') }}" class="btn btn-success">
         <i class="fa-solid fa-plus"></i> Nuevo Usuario
     </a>
 </div>
-
 @include('partials.alerts')
-
 <table class="table table-striped table-hover">
     <thead>
         <tr>

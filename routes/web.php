@@ -1,28 +1,16 @@
 <?php
-
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\TiendaController;
 use App\Http\Controllers\PerfilController;
+use App\Http\Controllers\EntregaDataController;
+use App\Http\Controllers\SugerenciaController;
 use Illuminate\Http\Request;
-
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
 Route::get('/stripe-test', function () {
     dd(config('services.stripe'));
 });
-
 Route::get('/pagar', function (Request $request) {
     $stripe = new \Stripe\StripeClient(config('services.stripe.secret'));
 
@@ -42,18 +30,14 @@ Route::get('/pagar', function (Request $request) {
         'success_url' => route('pago-exitoso'),
         'cancel_url' => route('pago-cancelado'),
     ]);
-
     return redirect($session->url);
 })->name('pagar') ;
-
 Route::get('/pago-exitoso', [
     RegistroController::class, 'pagoExitoso'
 ])->name('pago-exitoso');
-
 Route::get('/pago-cancelado', [
     RegistroController::class, 'pagoCancelado'
 ])->name('pago-cancelado');
-
 Route::get('/', function () {
     if (auth()->check()) {
         return auth()->user()->is_admin 
@@ -62,9 +46,7 @@ Route::get('/', function () {
     }
     return view('welcome');
 });
-
 // Usar las rutas con los nombres de los metodos del controlador
-
 // Usar las rutas con los nmbres de los metodos del controlador (Protegido por inicio de Sesion)
 Route::middleware(['auth'])->group(function () {
     Route::resource('registro', RegistroController::class);
@@ -92,6 +74,9 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/perfil/actualizar', [
         PerfilController::class, 'update'
     ])->name('perfil.update');
+    
+    Route::resource('entrega', EntregaDataController::class);
+    Route::resource('sugerencia', SugerenciaController::class);
 });
 
 // Ruta para el catalogo de registros

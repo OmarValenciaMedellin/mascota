@@ -48,6 +48,30 @@
             </div>
         </a>
     </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a href="{{ route('entrega.index') }}" class="text-decoration-none">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-truck fs-1 text-warning mb-3"></i>
+                    <h5 class="card-title">Datos de Entrega</h5>
+                    <p class="card-text text-muted">Gestionar todos los datos de entrega</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a href="{{ route('sugerencia.index') }}" class="text-decoration-none">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-lightbulb fs-1 text-danger mb-3"></i>
+                    <h5 class="card-title">Sugerencias</h5>
+                    <p class="card-text text-muted">Revisar sugerencias de usuarios</p>
+                </div>
+            </div>
+        </a>
+    </div>
 </div>
 
 @endsection

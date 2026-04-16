@@ -1,20 +1,16 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
-
 use Illuminate\Http\Request;
 use App\Models\User;
-
 class AuthController extends Controller
 {
     // METODO PARA REGRESAR VISTA DEL FORMULARIO DE REGISTRO
     public function registerForm(){
         return view('auth.register');
     }
-
     public function register(Request $request){
         $request->validate([
             'name' => 'required',
@@ -22,7 +18,6 @@ class AuthController extends Controller
             'phone' => 'required',
             'password' => 'required|confirmed|min:8',
         ]);
-
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -30,28 +25,22 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'is_admin' => $request->has('is_admin')
         ]);
-
         Auth::login($user);
-
         $redirectTo = $user->is_admin 
             ? route('admin-dashboard')
             : route('tienda.index');
-
         return redirect($redirectTo)->with('success', 'Usuario registrado correctamente');
     }
-
     // Metodo para regresar la vista del inicio de sesion
     public function loginForm(){
         return view('auth.login');
 
     }
-
     public function login(Request $request){
         $data = $request->validate([
             'email'=> 'required|email',
             'password' => 'required',
         ]);
-
         if(Auth::attempt($data)){
             $request->session()->regenerate();
             
