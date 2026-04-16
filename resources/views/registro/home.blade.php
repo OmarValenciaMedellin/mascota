@@ -1,32 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registros</title>
-</head>
-<body>
-    <h1>CATALOGO DE REGISTRO</h1>
-    <!-- Div para ajustar la forma en la que se ven los registros en toda la pantalla -->
-    <div style="display:flex; flex-wrap:wrap; gap:20px;">
+@extends('layouts.app')
 
-        @foreach($registros as $registros)
-            <!-- Div para acomodar el tamaño de los registros -->
-            <div style="width:200px;">
-                <!-- Titulo -->
-                 <h3>
-                    {{$registros['volumenInfo']['title'] ?? 'Sin titulo'}}
-                 </h3>
-                 <!-- Nombre  -->
-                <p>
-                    {{ $Registros['volumenInfo']['authors'][0] ?? 'Registro desconocido'}}
-                </p>
+@section('content')
 
+<h1>Catálogo de Registros</h1>
+
+@include('partials.alerts')
+
+<div class="row g-4 mt-2">
+    @forelse($registros as $item)
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ $item->nombre }} {{ $item->apellido }}</h5>
+                    <p class="card-text">
+                        <strong>Email:</strong> {{ $item->correo }}<br>
+                        <strong>Teléfono:</strong> {{ $item->telefono }}
+                    </p>
+                </div>
+                <div class="card-footer bg-white">
+                    <small class="text-muted">ID: {{ $item->id }}</small>
+                </div>
             </div>
+        </div>
+    @empty
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fa-solid fa-info-circle"></i> No hay registros disponibles
+            </div>
+        </div>
+    @endforelse
+</div>
 
+<div class="mt-4">
+    <a href="{{ route('registro.index') }}" class="btn btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i> Volver
+    </a>
+</div>
 
-        @endforeach
-
-    </div>
-</body>
-</html>
+@endsection

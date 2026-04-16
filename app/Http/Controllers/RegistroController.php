@@ -34,19 +34,18 @@ class RegistroController extends Controller
      */
     public function store(Request $request)
     {
-        registro::create([
-
-            'nombre' => $request->nombre,
-            'apellido' => $request->apellido,
-            'correo' => $request->correo,
-            'telefono' => $request->telefono,
-            'contrasena' => $request->contrasena
-
-
+        $request->validate([
+            'nombre' => 'required|string|max:255',
+            'apellido' => 'required|string|max:255',
+            'correo' => 'required|email|unique:registros',
+            'telefono' => 'required|string|max:20',
+            'contrasena' => 'required|string|min:6',
         ]);
 
-        return redirect()->route('registro.create');
+        Registro::create($request->all());
 
+        return redirect()->route('registro.index')
+            ->with('success', 'Registro creado correctamente');
     }
 
     /**
@@ -103,18 +102,25 @@ class RegistroController extends Controller
 
     }
 
-    // Obtener registros mediante API
-    public function home(){
-        //Manejar la respueste del API
-        $response = Htpp::get('',[
-            'q' => 'subject:fiction',
-            'maxResults' => 12,
-            'key' => config('services.google_books.key')
-        ]);
+    public function home()
+    {
+        $registros = Registro::all();
+        return view('registro.home', compact('registros'));
+    }
 
-        // Usar operadores ternarios para verificar si el regsitro tiene informacion 
-        $mascota = $response->json()['items'] ?? [];
+    /**
+     * Mostrar vista de pago cancelado
+     */
+    public function pagoCancelado()
+    {
+        return view('registro.pago-cancelado');
+    }
 
-        return view('registro.home', compact($registro));
+    /**
+     * Mostrar vista de pago exitoso
+     */
+    public function pagoExitoso()
+    {
+        return view('registro.pago-exitoso');
     }
 }

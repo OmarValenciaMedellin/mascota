@@ -15,6 +15,8 @@
 
      @include('partials.alerts')
 
+     
+
     <form action="{{ route('registro.store') }}" method="POST">
 
         @csrf  

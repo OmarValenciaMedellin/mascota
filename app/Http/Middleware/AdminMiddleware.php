@@ -17,18 +17,15 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        //Verifica si la sesion esta activa 
         if(!Auth::check()){
-            return redirect()->route('registro')
-            ->with('error', 'Se debe registrar e iniciar sesión.');
+            return redirect()->route('acceso')
+                ->with('error', 'Se debe iniciar sesión.');
         }
 
-        //Verificar si el usuario es administrador 
         if(!Auth::user()->is_admin){
-            return redirect()->route('acceso.index')//<-----
-            ->with('error', 'No tienes permisos de adiministracion.');
+            return redirect()->route('registro.index')
+                ->with('error', 'No tienes permisos de administración.');
         }
-
 
         return $next($request);
     }

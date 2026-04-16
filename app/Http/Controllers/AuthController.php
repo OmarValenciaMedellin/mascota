@@ -15,9 +15,7 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    // METODO PARA GUARDAR LA INFORMACION DE REGISTRO
     public function register(Request $request){
-        // Validaciones de los campos del formulario
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users',
@@ -25,7 +23,6 @@ class AuthController extends Controller
             'password' => 'required|confirmed|min:8',
         ]);
 
-        // Guardar la informacion en la base de datos 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -34,10 +31,13 @@ class AuthController extends Controller
             'is_admin' => $request->has('is_admin')
         ]);
 
-        // Iniciar sesion de forma automatica 
         Auth::login($user);
 
-        return redirect()->route('registro.index');
+        $redirectTo = $user->is_admin 
+            ? route('admin-dashboard')
+            : route('tienda.index');
+
+        return redirect($redirectTo)->with('success', 'Usuario registrado correctamente');
     }
 
     // Metodo para regresar la vista del inicio de sesion
@@ -46,25 +46,23 @@ class AuthController extends Controller
 
     }
 
-    // Metodo para iniciar sesion
     public function login(Request $request){
-        // Validar la informacion del formulario
-        $data = $request-> validate([
+        $data = $request->validate([
             'email'=> 'required|email',
             'password' => 'required',
-
         ]);
 
-        // Intentar el inicio de sesion 
         if(Auth::attempt($data)){
-            // Iniciar sesion y redireccionar al usuario con sesion activa
-            $request -> session()   -> regenerate();
-            return redirect()->route('registro.index');
+            $request->session()->regenerate();
+            
+            $redirectTo = auth()->user()->is_admin 
+                ? route('admin-dashboard')
+                : route('tienda.index');
+            
+            return redirect($redirectTo);
         } 
 
-        return back()->withErrors([
-            'email' => 'Datos incorrectos',
-        ]);
+        return back()->with('error', 'Datos incorrectos')->withInput();
     }
 
     public function logout(Request $request){

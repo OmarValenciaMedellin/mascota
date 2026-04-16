@@ -1,55 +1,50 @@
 @if(session('success'))
-
-    <div id="alert" class="alert alert-success alert-dismissible d-flex align-center fade show">
-        <i class="fa-solid fa-circle-check"></i>
-        <strong class="mx-2"> !Exito¡ </strong> {{ session('success' )}}
+    <div id="alert-success" class="alert alert-success alert-dismissible fade show d-flex align-items-center">
+        <i class="fa-solid fa-circle-check me-2"></i>
+        <strong>¡Éxito!</strong>&nbsp;{{ session('success') }}
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-
     </div>
-
     <script>
         setTimeout(function(){
-            // DECLARAR PARA TENER EL ELEMENTO DE PRUEBA
-            let alerta = document.getElementById('alert');
-
-            //VALIDAR SI LA ALERTA EXISTE
+            const alerta = document.getElementById('alert-success');
             if(alerta){
-                //Quitar la clase show del listado de clases del elemento
                 alerta.classList.remove('show');
-                //Agregar animasion
-                alerta.classList.add('fade');
-                // Eliminar el elemento del documento (DOM)
                 setTimeout(() => alerta.remove(), 500);
             }
-        }, 3000) 
+        }, 3000);
     </script>
+@endif
 
-@endif 
-
-@if(session('succes'))
-
-    <div id="alert" class="alert alert-success alert-dismissible d-flex align-center fade show">
-        <i class="fa-solid fa-circle-check"></i>
-        <strong class="mx-2"> ¡Acutalizacion Exitoso¡ </strong> {{ session('success' )}}
+@if(session('error'))
+    <div id="alert-error" class="alert alert-danger alert-dismissible fade show d-flex align-items-center">
+        <i class="fa-solid fa-circle-xmark me-2"></i>
+        <strong>¡Error!</strong>&nbsp;{{ session('error') }}
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-
     </div>
-
     <script>
         setTimeout(function(){
-            // DECLARAR PARA TENER EL ELEMENTO DE PRUEBA
-            let alerta = document.getElementById('alert');
-
-            //VALIDAR SI LA ALERTA EXISTE
+            const alerta = document.getElementById('alert-error');
             if(alerta){
-                //Quitar la clase show del listado de clases del elemento
                 alerta.classList.remove('show');
-                //Agregar animasion
-                alerta.classList.add('fade');
-                // Eliminar el elemento del documento (DOM)
                 setTimeout(() => alerta.remove(), 500);
             }
-        }, 3000) 
+        }, 3000);
     </script>
+@endif
 
-@endif 
+@if(session('warning'))
+    <div id="alert-warning" class="alert alert-warning alert-dismissible fade show d-flex align-items-center">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+        <strong>¡Advertencia!</strong>&nbsp;{{ session('warning') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <script>
+        setTimeout(function(){
+            const alerta = document.getElementById('alert-warning');
+            if(alerta){
+                alerta.classList.remove('show');
+                setTimeout(() => alerta.remove(), 500);
+            }
+        }, 3000);
+    </script>
+@endif

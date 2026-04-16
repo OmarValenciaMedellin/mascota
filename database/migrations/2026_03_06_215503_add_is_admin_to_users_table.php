@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            // Agregar un nuevo campo en la tabla para el usuario admin
-            $table ->boolean('is_admin')->default(false);
-            
+            if (!Schema::hasColumn('users', 'is_admin')) {
+                $table->boolean('is_admin')->default(false);
+            }
         });
     }
 

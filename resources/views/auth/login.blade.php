@@ -13,6 +13,12 @@
     <br>
     <h1>Inicio de Sesion</h1>
     <br>
+
+      @if(session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
     
     <form action="{{ route('acceso.store') }}" method="POST">
         @csrf 

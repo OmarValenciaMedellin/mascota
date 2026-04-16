@@ -22,7 +22,9 @@
         <a href=" {{ route('registro.create')}} ">
             <button class="btn btn-success me-3">Nuevo Usuario<i class="fa-solid fa-plus"></i></button>
         </a>
-
+        <a href="{{ route('pagar') }}">
+            <button class="btn btn-primary me-3"><i class="fa-solid fa-credit-card"></i> Pagar con Stripe</button>
+        </a>
         <form action="{{ route('cerrar') }}" method="POST">
             @csrf 
             <button class="btn btn-danger me-3"> <i class="fa-solid fa-xmark"></i> Cerrar Sesion </button>
